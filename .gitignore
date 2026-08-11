@@ -1,0 +1,14 @@
+# Backend (Python)
+backend/.env
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.egg-info/
+
+# Frontend (el propio frontend/.gitignore ya cubre node_modules, dist, .env)
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

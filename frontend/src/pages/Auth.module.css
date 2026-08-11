@@ -1,0 +1,67 @@
+.wrap {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+}
+
+.title {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  margin-bottom: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.googleBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+.footerText {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footerText a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
