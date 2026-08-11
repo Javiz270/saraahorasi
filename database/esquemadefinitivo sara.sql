@@ -371,35 +371,3 @@ select 'computadora', 'PC-' || lpad(n::text, 2, '0'), n, 1
 from generate_series(1, 28) as n
 on conflict do nothing;
 
--- FAQs de ejemplo
-insert into faqs (pregunta, respuesta, orden) values
-  ('¿Cuántos libros puedo pedir prestado?', 'Hasta 3 libros a la vez por 15 días.', 1),
-  ('¿Cómo uso un cubículo?', 'Acércate con la bibliotecaria, ella lo reserva a tu nombre.', 2),
-  ('¿Qué pasa si entrego tarde un libro?', 'Se marca como atrasado hasta que lo regularices.', 3)
-on conflict do nothing;
-
--- NOTA IMPORTANTE sobre usuarios de prueba:
--- Los estudiantes/bibliotecaria/admin de prueba NO se crean con INSERT
--- directo a "perfiles", porque perfiles.id debe existir primero en
--- auth.users (constraint de la FK). Créalos así:
---
--- 1. Ve a Supabase -> Authentication -> Users -> Add user
---    (dale email + password a cada uno: 2-3 estudiantes, 1 bibliotecaria, 1 admin)
---    El trigger de arriba crea automáticamente su fila en "perfiles"
---    con matrícula '0000' y rol 'estudiante' por default.
---
--- 2. Luego actualiza cada uno con UPDATE, por ejemplo:
---
--- update perfiles set matricula = '1001', nombre = 'Ana Torres',
---   carrera = 'Ing. en Sistemas', grado = '5to', grupo = 'A', idioma = 'inglés'
---   where email = 'ana.test@uni.edu';
---
--- update perfiles set matricula = '1002', nombre = 'Luis Pérez',
---   carrera = 'Arquitectura', grado = '3ro', grupo = 'B', idioma = 'francés'
---   where email = 'luis.test@uni.edu';
---
--- update perfiles set rol = 'bibliotecaria', matricula = '9001',
---   nombre = 'Bibliotecaria Demo' where email = 'biblio@uni.edu';
---
--- update perfiles set rol = 'admin', matricula = '9000',
---   nombre = 'Admin Demo' where email = 'admin@uni.edu';
